@@ -1,0 +1,44 @@
+{
+  "topic": "s4s/v1/testbench/tracker/v2/b4d2e597-135a-4f24-8c9c-0e4a6d012345/test-01/periodic",
+  "payload": [
+    {
+      "bt": 1796256002,
+      "n": "meta/boot_id",
+      "vs": "bench-50"
+    },
+    {
+      "n": "meta/config_id",
+      "vs": "bmi270-native-16g-2000dps-100hz"
+    },
+    {
+      "n": "meta/seq",
+      "u": "count",
+      "v": 4
+    },
+    {
+      "n": "imu_raw/ax",
+      "u": "count",
+      "v": -32768
+    },
+    {
+      "n": "imu_raw/ay",
+      "u": "count",
+      "v": 0
+    },
+    {
+      "n": "imu_raw/az",
+      "u": "count",
+      "v": 32767
+    },
+    {
+      "n": "imu_raw/gx",
+      "u": "count",
+      "v": 127
+    },
+    {
+      "n": "imu_raw/gy",
+      "u": "count",
+      "v": -128
+    }
+  ]
+}

@@ -1,0 +1,1237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sinetstream:s4s:v1:testbench:tracker:v1:periodic",
+  "title": "S4S testbench/tracker/v1/periodic Draft",
+  "description": "S4S 0.1.0 Draft: a constrained SenML JSON profile, not a validator for all RFC 8428 extensions.",
+  "type": "array",
+  "minItems": 3,
+  "maxItems": 8192,
+  "prefixItems": [
+    {
+      "allOf": [
+        {
+          "type": "object",
+          "required": [
+            "n"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "n": {
+              "type": "string"
+            },
+            "bn": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bt": {
+              "type": "number",
+              "minimum": 100000000
+            },
+            "t": {
+              "type": "number"
+            },
+            "u": {
+              "type": "string"
+            },
+            "v": {
+              "type": "number"
+            },
+            "vs": {
+              "type": "string"
+            },
+            "vb": {
+              "type": "boolean"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/boot_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/seq"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/config_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/lat"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "u": {
+                  "const": "lat"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/lon"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "u": {
+                  "const": "lon"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/alt"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/spd"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "m/s"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/course"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 360
+                },
+                "u": {
+                  "const": "deg"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/hdop"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/hacc"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/sats"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/fix"
+                },
+                "v": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "gps/utc"
+                },
+                "vs": {
+                  "type": "string"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "imu/ax"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m/s2"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "imu/ay"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m/s2"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "imu/az"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m/s2"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "imu/g_norm"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "m/s2"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "required": [
+            "bt"
+          ],
+          "properties": {
+            "n": {
+              "const": "meta/boot_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "items": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "n": {
+        "type": "string"
+      },
+      "bn": {
+        "type": "string",
+        "minLength": 1
+      },
+      "bt": {
+        "type": "number",
+        "minimum": 100000000
+      },
+      "t": {
+        "type": "number"
+      },
+      "u": {
+        "type": "string"
+      },
+      "v": {
+        "type": "number"
+      },
+      "vs": {
+        "type": "string"
+      },
+      "vb": {
+        "type": "boolean"
+      }
+    },
+    "oneOf": [
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/boot_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/seq"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/config_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/lat"
+          },
+          "v": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "u": {
+            "const": "lat"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/lon"
+          },
+          "v": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "u": {
+            "const": "lon"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/alt"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/spd"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0
+          },
+          "u": {
+            "const": "m/s"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/course"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360
+          },
+          "u": {
+            "const": "deg"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/hdop"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/hacc"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/sats"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/fix"
+          },
+          "v": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "gps/utc"
+          },
+          "vs": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "imu/ax"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m/s2"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "imu/ay"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m/s2"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "imu/az"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m/s2"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "imu/g_norm"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0
+          },
+          "u": {
+            "const": "m/s2"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "manifest_version": 1,
+  "profile": "testbench/tracker/v2",
+  "module_ref": {
+    "module_id": "atoms3r-motion",
+    "series": "v1"
+  }
+}

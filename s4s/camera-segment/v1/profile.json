@@ -1,0 +1,37 @@
+{
+  "label": "カメラのセグメント通知（Draft）",
+  "entityId": "Cameraの運用上の識別子",
+  "messages": [
+    {
+      "type": "event",
+      "groups": [
+        "meta",
+        "event",
+        "media",
+        "segment"
+      ],
+      "requiredAny": [
+        "event/name"
+      ],
+      "maxSamples": 1,
+      "events": {
+        "segment_uploaded": {
+          "label": "アップロード通知",
+          "description": "撮影開始UTCをbtに使用します。",
+          "required": [
+            "media/id",
+            "media/duration",
+            "segment/upload",
+            "segment/bytes",
+            "segment/frames",
+            "segment/sha256",
+            "segment/codec",
+            "segment/projection",
+            "segment/clock",
+            "segment/uncertainty"
+          ]
+        }
+      }
+    }
+  ]
+}

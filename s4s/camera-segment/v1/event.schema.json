@@ -1,0 +1,1537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sinetstream:s4s:v1:testbench:camera-segment:v1:event",
+  "title": "S4S testbench/camera-segment/v1/event Draft",
+  "description": "S4S 0.1.0 Draft: a constrained SenML JSON profile, not a validator for all RFC 8428 extensions.",
+  "type": "array",
+  "minItems": 3,
+  "maxItems": 8192,
+  "prefixItems": [
+    {
+      "allOf": [
+        {
+          "type": "object",
+          "required": [
+            "n"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "n": {
+              "type": "string"
+            },
+            "bn": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bt": {
+              "type": "number",
+              "minimum": 100000000
+            },
+            "t": {
+              "type": "number"
+            },
+            "u": {
+              "type": "string"
+            },
+            "v": {
+              "type": "number"
+            },
+            "vs": {
+              "type": "string"
+            },
+            "vb": {
+              "type": "boolean"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/boot_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/seq"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/config_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "event/name"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "event/seq"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "event/state"
+                },
+                "vs": {
+                  "type": "string"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "event/epoch"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 100000000
+                },
+                "u": {
+                  "const": "s"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "race/id"
+                },
+                "vs": {
+                  "type": "string"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "race/seq"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "start/attempt"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "start/scheduled_epoch"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 100000000
+                },
+                "u": {
+                  "const": "s"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "media/id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "media/duration"
+                },
+                "v": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "u": {
+                  "const": "s"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/upload"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/bytes"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16777216
+                },
+                "u": {
+                  "const": "B"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/frames"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3600
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/sha256"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/codec"
+                },
+                "vs": {
+                  "type": "string",
+                  "enum": [
+                    "h264"
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/projection"
+                },
+                "vs": {
+                  "type": "string",
+                  "enum": [
+                    "flat",
+                    "equirectangular"
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/clock"
+                },
+                "vs": {
+                  "type": "string",
+                  "enum": [
+                    "estimated",
+                    "ptp",
+                    "hardware_trigger",
+                    "gnss"
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "segment/uncertainty"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "s"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "required": [
+            "bt"
+          ],
+          "properties": {
+            "n": {
+              "const": "meta/boot_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "items": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "n": {
+        "type": "string"
+      },
+      "bn": {
+        "type": "string",
+        "minLength": 1
+      },
+      "bt": {
+        "type": "number",
+        "minimum": 100000000
+      },
+      "t": {
+        "type": "number"
+      },
+      "u": {
+        "type": "string"
+      },
+      "v": {
+        "type": "number"
+      },
+      "vs": {
+        "type": "string"
+      },
+      "vb": {
+        "type": "boolean"
+      }
+    },
+    "oneOf": [
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/boot_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/seq"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/config_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "event/name"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "event/seq"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "event/state"
+          },
+          "vs": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "event/epoch"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 100000000
+          },
+          "u": {
+            "const": "s"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "race/id"
+          },
+          "vs": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "race/seq"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "start/attempt"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "start/scheduled_epoch"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 100000000
+          },
+          "u": {
+            "const": "s"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "media/id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "media/duration"
+          },
+          "v": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "u": {
+            "const": "s"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/upload"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/bytes"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16777216
+          },
+          "u": {
+            "const": "B"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/frames"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/sha256"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/codec"
+          },
+          "vs": {
+            "type": "string",
+            "enum": [
+              "h264"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/projection"
+          },
+          "vs": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "equirectangular"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/clock"
+          },
+          "vs": {
+            "type": "string",
+            "enum": [
+              "estimated",
+              "ptp",
+              "hardware_trigger",
+              "gnss"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "segment/uncertainty"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0
+          },
+          "u": {
+            "const": "s"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

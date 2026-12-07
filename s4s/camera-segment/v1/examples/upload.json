@@ -1,0 +1,63 @@
+{
+  "topic": "s4s/v1/testbench/camera-segment/v1/a7449b5e-92ed-4d94-97b4-5e45b7be132a/cam1/event",
+  "payload": [
+    {
+      "bt": 1796259600,
+      "n": "meta/boot_id",
+      "vs": "11e1ca32-cab9-4000-ba09-101030201015"
+    },
+    {
+      "n": "meta/seq",
+      "u": "count",
+      "v": 0
+    },
+    {
+      "n": "event/name",
+      "vs": "segment_uploaded"
+    },
+    {
+      "n": "media/id",
+      "vs": "11e1ca32-cab9-4000-ba09-101030201015"
+    },
+    {
+      "n": "media/duration",
+      "u": "s",
+      "v": 2
+    },
+    {
+      "n": "segment/upload",
+      "vs": "01e1ca32-cab9-4000-ba09-101030201015"
+    },
+    {
+      "n": "segment/bytes",
+      "u": "B",
+      "v": 100000
+    },
+    {
+      "n": "segment/frames",
+      "u": "count",
+      "v": 50
+    },
+    {
+      "n": "segment/sha256",
+      "vs": "abababababababababababababababababababababababababababababababab"
+    },
+    {
+      "n": "segment/codec",
+      "vs": "h264"
+    },
+    {
+      "n": "segment/projection",
+      "vs": "flat"
+    },
+    {
+      "n": "segment/clock",
+      "vs": "estimated"
+    },
+    {
+      "n": "segment/uncertainty",
+      "u": "s",
+      "v": 0.02
+    }
+  ]
+}

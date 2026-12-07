@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "positive and negative S4S examples",
+    "MQTT history and ACL",
+    "recording and clip playback"
+  ],
+  "profiles": [
+    "testbench/camera-segment/v1",
+    "testbench/tracker/v1",
+    "testbench/tracker/v2"
+  ]
+}

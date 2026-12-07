@@ -1,0 +1,17 @@
+name: Competition package
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  check:
+    permissions: {contents: read}
+    uses: nii-ccrd/sinetstream-s2s-sport-template/.github/workflows/check-sport.yml@fa002009a0512b837aeae10b66ce67c560d26d2c
+    with: {tools: fa002009a0512b837aeae10b66ce67c560d26d2c}
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    permissions: {contents: write}
+    uses: nii-ccrd/sinetstream-s2s-sport-template/.github/workflows/candidate-release.yml@fa002009a0512b837aeae10b66ce67c560d26d2c
+    with: {tools: fa002009a0512b837aeae10b66ce67c560d26d2c}

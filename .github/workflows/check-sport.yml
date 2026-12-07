@@ -1,0 +1,22 @@
+name: Public Sport package validation
+on:
+  workflow_call:
+    inputs:
+      tools: {type: string, required: true}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: sport, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: nii-ccrd/sinetstream-s2s-sport-template, ref: '${{ inputs.tools }}', path: template, persist-credentials: false}
+      - run: |
+          version=$(jq -er '.version' sport/sport.json)
+          python3 template/public-tools/competition.py sport "$GITHUB_REPOSITORY" "$version" sport.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with: {name: sport-package, path: "sport.zip\nSHA256SUMS"}
+

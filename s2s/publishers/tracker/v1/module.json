@@ -1,0 +1,8 @@
+{
+  "manifest_version": 1,
+  "profile": "testbench/tracker/v1",
+  "module_ref": {
+    "module_id": "atoms3r-tracker",
+    "series": "v1"
+  }
+}

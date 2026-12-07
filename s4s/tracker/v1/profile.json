@@ -1,0 +1,18 @@
+{
+  "label": "GPS・IMUトラッカー",
+  "entityId": "試験対象を表す運用上の識別子。例は `test-01`。",
+  "description": "開発環境でDevice登録、Observationの取り込み、Area判定、保存と閲覧を検証するためのDraftです。",
+  "messages": [
+    {
+      "type": "periodic",
+      "groups": [
+        "meta",
+        "gps",
+        "imu"
+      ],
+      "requiredAny": [
+        "gps/fix"
+      ]
+    }
+  ]
+}

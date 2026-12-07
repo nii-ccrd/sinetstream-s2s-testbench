@@ -1,0 +1,21 @@
+{
+  "label": "100 Hz IMU・GPSトラッカー",
+  "entityId": "観測対象の運用ID",
+  "description": "BMI270の6軸生値と独立したGPS観測を送るDraft。",
+  "messages": [
+    {
+      "type": "periodic",
+      "groups": [
+        "meta",
+        "gps",
+        "imu_raw"
+      ],
+      "requiredAny": [
+        "imu_raw/ax",
+        "gps/fix"
+      ],
+      "maxSamples": 20,
+      "configId": "bmi270-native-16g-2000dps-100hz"
+    }
+  ]
+}

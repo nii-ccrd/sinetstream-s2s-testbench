@@ -1,0 +1,6 @@
+{
+  "manifest_version": 1, "title": "GPS軌跡と3軸加速度", "summary": "DeviceとEntityごとに位置と加速度の推移を表示します。",
+  "module_ref": {"module_id":"gps-imu","series":"v1"},
+  "inputs": [{"profile":"testbench/tracker/v1","message_types":["periodic"]}],
+  "modes": ["live","history"]
+}
