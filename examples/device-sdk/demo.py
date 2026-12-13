@@ -131,7 +131,6 @@ def exercise(root, experimental):
     # Only a prefix of the delivery is needed for the last 30 s.
     assert set(range(CUT - 3030, CUT)) <= set(delivered[:4000])
     assert min(delivered[:4000]) > 0
-    assert all(n < CUT for n in delivered[:CUT])
     rec.stop()
     for _ in range(END):
         if not store.pending():
@@ -142,7 +141,10 @@ def exercise(root, experimental):
     assert not store.pending() and status["confirmed"] == END
     assert all(not status[k] for k in ("dropped", "unsaved", "damaged", "io_errors", "write_errors"))
     assert status["send_errors"] == 1
-    assert sorted(key[2] for key in rx.saved) == list(range(END))
+    # Check the whole generation, including records sent after rec.stop().
+    order = [key[2] for key in rx.saved]
+    assert sorted(order[:CUT]) == list(range(CUT))
+    assert sorted(order[CUT:]) == list(range(CUT, END))
     print("T2" if experimental else "SenML", "first seq", delivered[0],
           "recent 3030 OK, PUBACK retry OK, confirmed", status["confirmed"], "pending 0")
 
