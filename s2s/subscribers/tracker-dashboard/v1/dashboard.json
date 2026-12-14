@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "inputs": [
+    {"profile": "testbench/tracker/v1", "message_types": ["periodic"]},
+    {"profile": "testbench/tracker/v2", "message_types": ["periodic"]}
+  ],
+  "audiences": {
+    "athlete": {
+      "title": "自分の記録",
+      "default": true,
+      "panels": ["arrival", "track", "waveform", "events", "video"]
+    },
+    "coach": {
+      "title": "担当選手の比較",
+      "default": true,
+      "panels": ["players", "arrival", "waveform", "track", "events", "video"]
+    },
+    "spectator": {
+      "title": "観戦",
+      "default": true,
+      "panels": ["players", "track", "video"]
+    }
+  },
+  "signals": [
+    {"id": "acceleration", "title": "加速度", "unit": "m/s2", "axes": ["imu/ax", "imu/ay", "imu/az"]},
+    {"id": "acceleration-raw", "title": "加速度・生値", "unit": "count", "axes": ["imu_raw/ax", "imu_raw/ay", "imu_raw/az"]},
+    {"id": "gyroscope-raw", "title": "角速度・生値", "unit": "count", "axes": ["imu_raw/gx", "imu_raw/gy", "imu_raw/gz"]}
+  ]
+}
