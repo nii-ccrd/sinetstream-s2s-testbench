@@ -1,10 +1,10 @@
 # testbench S2S
 
-Teamホームの「USBでDeviceを導入」でtrackerのPublisher Moduleを選びます。承認後にMQTT認証を確認します。共有Sessionで「GPS軌跡と3軸加速度」を開き、LiveとObservation Historyを取得します。Viewerは共用 gps-imu/v1 を参照します。
+My Sportsの「Device」にある「USBでDeviceを導入」でtrackerのPublisher Moduleを選びます。承認後にMQTT認証を確認します。従来の観測コンソールでは、共有Sessionで「GPS軌跡と3軸加速度」を開き、LiveとObservation Historyを取得できます。このViewerは共用 `gps-imu/v1` を参照します。
 
 ## 選手・コーチ・観客のDashboard
 
-S2Sインスタンスにログインし、所属先の `/sport/testbench/latest` をブックマークします。開催中が複数あるときはTeamとSessionを選びます。練習後は「記録を探す」から現地の日付、Area、選手で探せます。
+S2Sインスタンスにログインし、所属先の `/sport/testbench/latest` をブックマークします。開催中が複数あるときはTeamとSessionを選びます。練習後は「記録を検索」から現地の日付、Area、選手で探せます。
 
 - 選手は「自分の記録」で自分のEntityの軌跡と波形を確認します。位置のない区間は補間しません。データが表示されない場合はTeam Managerに割当と共有先の確認を依頼します。
 - コーチは「担当選手の比較」で表示する選手を選び、共通の時刻に移動します。Team Managerが担当を外すと以降のデータを取得できません。
