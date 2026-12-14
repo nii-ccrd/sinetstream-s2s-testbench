@@ -1,29 +1,78 @@
 {
   "schema": 1,
   "inputs": [
-    {"profile": "testbench/tracker/v1", "message_types": ["periodic"]},
-    {"profile": "testbench/tracker/v2", "message_types": ["periodic"]}
+    {
+      "profile": "testbench/tracker/v1",
+      "message_types": [
+        "periodic"
+      ]
+    },
+    {
+      "profile": "testbench/tracker/v2",
+      "message_types": [
+        "periodic"
+      ]
+    }
   ],
   "audiences": {
     "athlete": {
-      "title": "自分の記録",
-      "default": true,
-      "panels": ["arrival", "track", "waveform", "events", "video"]
+      "title": "加速度マップ",
+      "default": false,
+      "panels": [
+        "events"
+      ]
     },
     "coach": {
-      "title": "担当選手の比較",
-      "default": true,
-      "panels": ["players", "arrival", "waveform", "track", "events", "video"]
+      "title": "加速度マップ",
+      "default": false,
+      "panels": [
+        "players",
+        "events"
+      ]
     },
     "spectator": {
       "title": "観戦",
       "default": true,
-      "panels": ["players", "track", "video"]
+      "panels": [
+        "players",
+        "track",
+        "video"
+      ]
     }
   },
   "signals": [
-    {"id": "acceleration", "title": "加速度", "unit": "m/s2", "axes": ["imu/ax", "imu/ay", "imu/az"]},
-    {"id": "acceleration-raw", "title": "加速度・生値", "unit": "count", "axes": ["imu_raw/ax", "imu_raw/ay", "imu_raw/az"]},
-    {"id": "gyroscope-raw", "title": "角速度・生値", "unit": "count", "axes": ["imu_raw/gx", "imu_raw/gy", "imu_raw/gz"]}
-  ]
+    {
+      "id": "acceleration",
+      "title": "加速度",
+      "unit": "m/s2",
+      "axes": [
+        "imu/ax",
+        "imu/ay",
+        "imu/az"
+      ]
+    },
+    {
+      "id": "acceleration-raw",
+      "title": "加速度・生値",
+      "unit": "count",
+      "axes": [
+        "imu_raw/ax",
+        "imu_raw/ay",
+        "imu_raw/az"
+      ]
+    },
+    {
+      "id": "gyroscope-raw",
+      "title": "角速度・生値",
+      "unit": "count",
+      "axes": [
+        "imu_raw/gx",
+        "imu_raw/gy",
+        "imu_raw/gz"
+      ]
+    }
+  ],
+  "presentation": "dashboard",
+  "entry": "analysis.js",
+  "sha256": "ec9df750306646e0e67f6b2c99af357868cec07734f4ad67b4ed0aaf4fc7b146"
 }

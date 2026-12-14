@@ -5,10 +5,12 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 config = json.loads((root / "s2s/subscribers/tracker-dashboard/v1/dashboard.json").read_text())
 panels = config["audiences"]
-assert all(panels[k]["default"] for k in ("athlete", "coach", "spectator"))
+assert panels["spectator"]["default"] and config["presentation"]=="dashboard"
+assert all(not panels[k]["default"] for k in ("athlete","coach"))
 assert set(panels["spectator"]["panels"]) <= {"track", "video", "players"}
 assert "players" in panels["coach"]["panels"]
-assert "waveform" in panels["athlete"]["panels"]
+import hashlib
+assert hashlib.sha256((root / "s2s/subscribers/tracker-dashboard/v1/analysis.js").read_bytes()).hexdigest()==config["sha256"]
 values = {}
 for d in config["inputs"]:
     assert d["message_types"] == ["periodic"]
