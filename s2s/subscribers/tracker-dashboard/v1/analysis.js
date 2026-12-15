@@ -8,9 +8,15 @@ function distance(a, b) {
   return 12742000 * Math.asin(Math.sqrt(Math.min(1, h)));
 }
 export function tracks(frame) {
+  const view = frame.viewport ?? frame.section;
   const series = new Map();
   for (const row of frame.samples) {
-    if (row.time > frame.at || row.time < frame.at - 20000 || row.lat === undefined) continue;
+    if (
+      row.time > (view?.end ?? frame.at) ||
+      row.time < (view?.start ?? frame.at - 20000) ||
+      row.lat === undefined
+    )
+      continue;
     const points = series.get(row.stream) ?? [];
     series.set(row.stream, points);
     const prev = points.at(-1);
@@ -75,14 +81,8 @@ export function mount(host, context) {
     legend.append(item);
   }
   map.append(tiles, overlay, copyright);
-  host.append(
-    title,
-    node('small', '選択時刻までの20秒間 · GPSから推定した加減速の大きさ（m/s²）'),
-    map,
-    legend,
-    list,
-    notice,
-  );
+  const caption = node('small', '');
+  host.append(title, caption, map, legend, list, notice);
   let latest,
     previous = '',
     projection = '',
@@ -94,15 +94,26 @@ export function mount(host, context) {
       h = map.clientHeight;
     if (!w || !h) return;
     const rows = tracks(frame);
+    const interval = frame.viewport ?? frame.section;
+    const positions = rows.map((row) =>
+      interval && (frame.at < interval.start || frame.at > interval.end)
+        ? undefined
+        : row.findLast((p) => p && p.time <= frame.at),
+    );
     const valid = rows.flat().filter(Boolean);
     const key = JSON.stringify([
       w,
       h,
+      !!interval,
+      positions.map((p) => p?.time),
       frame.players.map((p) => p.key),
       rows.map((a) => a.map((p) => p && [p.time, p.segment, p.x, p.y])),
     ]);
     if (!resize && previous === key) return;
     previous = key;
+    caption.textContent =
+      (interval ? 'タイムラインの表示範囲' : '選択時刻までの20秒間') +
+      ' · GPSから推定した加減速の大きさ（m/s²）';
     overlay.replaceChildren();
     list.replaceChildren();
     if (!valid.length) {
@@ -174,9 +185,9 @@ export function mount(host, context) {
     }
     const xy = (p) => [wrap(p.x) * scale - left, p.y * scale - top];
     const heads = [];
-    for (const row of rows) {
-      const last = row.filter(Boolean).at(-1);
-      const i = frame.players.findIndex((p) => p.key === last.player);
+    for (const [index, row] of rows.entries()) {
+      const last = positions[index];
+      const i = frame.players.findIndex((p) => p.key === row.find(Boolean)?.player);
       if (i < 0) continue;
       const player = frame.players[i];
       for (let j = 1; j < row.length; j++) {
@@ -196,6 +207,10 @@ export function mount(host, context) {
         line.append(label);
         line.addEventListener('click', () => context.seek(b.time));
         overlay.append(line);
+      }
+      if (!last || frame.at - last.time > 6000) {
+        list.append(node('div', i + 1 + ' · ' + player.name + '　—'));
+        continue;
       }
       const [x, y] = xy(last);
       const marker = svg('g', { transform: 'translate(' + x + ',' + y + ')' });

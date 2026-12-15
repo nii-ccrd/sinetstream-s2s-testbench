@@ -11,6 +11,13 @@ const point = (seq, metres, player = 'a') => ({
 const a = [point(0, 0), point(1, 2), point(2, 7), point(3, 8)];
 const b = a.map((p) => ({ ...p, player: 'b', stream: 'b' }));
 const read = (samples, at = 3000) => tracks({ samples, at });
+const range = { start: 1000, end: 2000 };
+for (const scope of [{ viewport: range, section: { start: 0, end: 3000 } }, { section: range }]) {
+  assert.deepEqual(
+    tracks({ samples: a, at: 0, ...scope })[0].map((p) => p.time),
+    [1000, 2000],
+  );
+}
 const first = read(a)[0];
 assert(Math.abs(first[2].acceleration - 3) < 1e-6);
 assert(Math.abs(first[3].acceleration + 4) < 1e-6);
