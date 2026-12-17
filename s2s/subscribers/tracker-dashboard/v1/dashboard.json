@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "profile": "testbench/tracker/v1",
+      "message_types": [
+        "periodic"
+      ]
+    },
+    {
+      "profile": "testbench/tracker/v2",
+      "message_types": [
+        "periodic"
+      ]
+    }
+  ],
+  "audiences": {
+    "athlete": {
+      "title": "加速度マップ",
+      "default": false,
+      "panels": [
+        "events"
+      ]
+    },
+    "coach": {
+      "title": "加速度マップ",
+      "default": false,
+      "panels": [
+        "players",
+        "events"
+      ]
+    },
+    "spectator": {
+      "title": "観戦",
+      "default": true,
+      "panels": [
+        "players",
+        "track",
+        "video"
+      ]
+    }
+  },
+  "signals": [
+    {
+      "id": "acceleration",
+      "title": "加速度",
+      "unit": "m/s2",
+      "axes": [
+        "imu/ax",
+        "imu/ay",
+        "imu/az"
+      ]
+    },
+    {
+      "id": "acceleration-raw",
+      "title": "加速度・生値",
+      "unit": "count",
+      "axes": [
+        "imu_raw/ax",
+        "imu_raw/ay",
+        "imu_raw/az"
+      ]
+    },
+    {
+      "id": "gyroscope-raw",
+      "title": "角速度・生値",
+      "unit": "count",
+      "axes": [
+        "imu_raw/gx",
+        "imu_raw/gy",
+        "imu_raw/gz"
+      ]
+    }
+  ],
+  "presentation": "dashboard",
+  "entry": "analysis.js",
+  "sha256": "f0cf313d016aaf06546a1ecc60db9d24a93e1d773cfe8a0f0d38f1b449a9d523"
+}
